@@ -1,5 +1,5 @@
 /* ===========================
-   GLOBAL LAYOUT – ChatGPT Style
+   GLOBAL LAYOUT
 =========================== */
 
 body {
@@ -102,7 +102,7 @@ body {
 }
 
 /* ===========================
-   CHAT BUBBLES – ChatGPT Accurate
+   CHAT BUBBLES
 =========================== */
 
 .msg {
@@ -126,10 +126,11 @@ body {
     line-height: 1.62;
     font-size: 15px;
     word-break: break-word;
+    overflow-wrap: break-word;
     box-sizing: border-box;
 }
 
-/* USER (Blue bubble) */
+/* USER bubble */
 .msg.user .bubble {
     background: #007aff;
     color: white;
@@ -137,7 +138,7 @@ body {
     box-shadow: 0px 2px 6px rgba(0,122,255,0.25);
 }
 
-/* AI (Dark bubble) */
+/* AI bubble */
 .msg.ai .bubble {
     background: #1f1f22;
     color: #eeeeee;
@@ -146,12 +147,13 @@ body {
 }
 
 /* ===========================
-   FILE & IMAGE PREVIEW
+   FILE PREVIEW
 =========================== */
 
 .uploaded-img {
     margin-top: 12px;
     max-width: 260px;
+    width: 100%;
     border-radius: 10px;
     border: 1px solid #2a2a2d;
 }
@@ -168,7 +170,7 @@ body {
 }
 
 /* ===========================
-   MARKDOWN INSIDE CHAT
+   MARKDOWN
 =========================== */
 
 .bubble p {
@@ -214,8 +216,6 @@ body {
     border-top: 1px solid #2c2d30;
     gap: 10px;
 }
-
-
 
 .input-box input[type="text"] {
     flex: 1;
@@ -266,10 +266,16 @@ body {
 }
 
 /* ===========================
-   MOBILE RESPONSIVE
+   MOBILE RESPONSIVE FIXED
 =========================== */
 
 @media (max-width: 750px) {
+
+    body {
+        flex-direction: column;
+        overflow: hidden;
+    }
+
     .sidebar {
         display: none;
     }
@@ -279,15 +285,22 @@ body {
     }
 
     #chat-area {
-        padding: 18px;
+        padding: 16px;
     }
 
     .bubble {
-        max-width: 94%;
+        max-width: 92%;
         font-size: 14px;
     }
 
     .input-box {
-        padding: 12px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .send-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
     }
 }
