@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aero AI 1.0</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/aero.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="sidebar-header">
+            <img src="/static/aero.png" class="logo">
+            <span class="title">Abdul Kareem AI</span>
+        </div>
+
+        <button class="new-chat-btn" onclick="window.location='/reset'">
+            + New chat
+        </button>
+
+    </div>
+
+    <!-- MAIN CHAT AREA -->
+    <div class="main">
+
+        <!-- CHAT MESSAGES -->
+        <div id="chat-area">
+
+            {% if chat|length == 0 %}
+            <!-- Welcome panel -->
+            <div class="welcome">
+                <h2>👋 Welcome to Aero AI</h2>
+                <p>Ask anything to begin…</p>
+            </div>
+            {% endif %}
+
+            {% for msg in chat %}
+            <div class="msg {{ msg.role }}">
+                <div class="bubble markdown-body">
+                    {{ msg.text | safe }}
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- INPUT BOX -->
+        <form class="input-box" method="POST">
+
+            <!-- ❌ Upload button removed -->
+
+            <!-- Text input -->
+            <input
+                type="text"
+                name="user_input"
+                id="user_input"
+                placeholder="Ask anything…"
+                autocomplete="off"
+                required
+            >
+
+            <!-- Send -->
+            <button type="submit" class="send-btn">➤</button>
+        </form>
+
+    </div>
+
+    <!-- JS -->
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
